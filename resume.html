@@ -6,6 +6,15 @@ a,h2{color:#00685d}a{font-weight:600;text-underline-offset:4px}h1,h2,h3{line-hei
 h2{font: bold 26px Georgia;color:#00685d;border-bottom:1px solid #cbdad9;padding-bottom:9px;margin:32px 0 14px}
 h3{margin:0;font-size:21px}article{margin:24px 0}small{font-size:15px;color:#476074}p{margin:10px 0}ul{padding-left:21px;margin:10px 0}li{margin-bottom:7px}li::marker{color:#087466}
 @media print{nav{display:none}body{font-size:10pt;padding:0}article,li{break-inside:avoid}h2{break-after:avoid}}
+@media screen {
+  html { background: #0a0e1a; padding: clamp(8px, 3vw, 36px); }
+  body { border: 5px solid #102943; border-radius: 14px; box-shadow: 0 0 0 1px #24425d; }
+  nav { border-bottom-color: #102943; }
+}
+@media screen and (max-width: 540px) {
+  body { border-width: 3px; padding: 20px 16px 36px; }
+  nav { gap: 10px; font-size: 14px; }
+}
 </style></head><body><nav><a href="index.html">← Portfolio</a><a href="https://github.com/obianujujoy">GitHub</a><a href="Obianuju-Obiano-Resume.pdf" download>Download PDF ↓</a></nav>
 <main><h1>Obianuju Obiano</h1><strong>Vulnerability Management Analyst · Cloud Security · DevSecOps</strong>
 <h2>Professional summary</h2><p>I help engineering teams prioritize vulnerabilities and verify fixes across cloud infrastructure and containers. My 8+ years in systems engineering and security span semiconductor automation, AWS infrastructure and vulnerability management.</p><h2>Work experience</h2><article><header><h3>Washington Tech Solutions</h3><small>Nov 2024 – Present</small></header><strong>Engineer II · Vulnerability Management Analyst</strong><ul><li>Assess infrastructure and container applications. Use NVD records and CISA advisories to prioritize fixes with engineering teams.</li><li>Integrated Aqua Security image scanning into Jenkins so developers can identify vulnerable dependencies before deployment.</li><li>Hardened Linux systems against CIS Benchmarks with Ansible. Applied Kubernetes network policies, role-based access controls and Istio mutual TLS to restrict service access.</li><li>Deployed Falco and wrote rules to detect privilege escalation and unusual authentication activity.</li><li>Wrote remediation playbooks and validation procedures, and maintained evidence for security audits.</li></ul></article>
