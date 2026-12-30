@@ -123,10 +123,10 @@ h2 span { color: var(--green); }
 .contact-card p { color: var(--muted); margin-bottom: 20px; font-size: 0.95rem; }
 .contact-card a.btn { display: inline-block; }
 footer { text-align: center; padding: 30px 20px; border-top: 1px solid var(--border); color: var(--muted); font-family: 'Share Tech Mono', monospace; font-size: 0.82rem; }
-@media (max-width: 700px) {
+@media (max-width: 960px) {
   nav { padding: 8px; justify-content:center; }
   .logo { display:none; }
-  nav ul { display:grid; grid-template-columns:repeat(3,1fr); text-align:center; width:100%; }
+  nav ul { display:grid; grid-template-columns:repeat(4,auto); text-align:center; width:100%; }
   nav ul a { display:block; padding:4px; }
   .skills-grid, .projects-grid { grid-template-columns:1fr; }
   nav ul { gap: 0; }
@@ -137,7 +137,8 @@ details {margin-top:16px} details p {margin-top:12px}
 .hero > * {position:relative}
 .stat-box {overflow-wrap:anywhere}
 @media(max-width:700px){.projects-grid,.skills-grid{grid-template-columns:minmax(0,1fr)}}
-.project-card{display:flex;flex-direction:column}.project-card a{margin-top:auto;align-self:flex-start}.project-card p{padding-bottom:16px}.portrait{width:clamp(136px,22vh,204px);height:auto;border-radius:50%;border:2px solid var(--green);padding:5px;background:var(--bg);margin-bottom:22px;box-shadow:0 0 36px #00ff881c}</style>
+.project-card{display:flex;flex-direction:column}.project-card a{margin-top:auto;align-self:flex-start}.project-card p{padding-bottom:16px}.portrait{width:clamp(136px,22vh,204px);height:auto;border-radius:50%;border:2px solid var(--green);padding:5px;background:var(--bg);margin-bottom:22px;box-shadow:0 0 36px #00ff881c}@media(max-width:960px){nav li:nth-child(5){grid-column:span 2}nav ul a{font-size:clamp(12px,3.5vw,15px);letter-spacing:0}nav ul{align-items:center}}
+</style>
 </head>
 <body>
 
@@ -148,6 +149,7 @@ details {margin-top:16px} details p {margin-top:12px}
     <li><a href="#skills">Skills</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li><a href="#case-studies">Case Studies</a></li>
     <li><a href="#certifications">Education</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -205,26 +207,30 @@ details {margin-top:16px} details p {margin-top:12px}
 </section>
 <div class="divider"></div>
 <section id="projects">
-  <h2>Selected <span>projects</span></h2>
+  <h2><span>Projects</span></h2>
 <article class="stat-box" style="margin-bottom:24px;border-left:3px solid var(--green)">
 <span class="stat-label">Featured lab · Python · Simulated data</span>
 <h3 style="font-size:1.6rem;color:white">Vulnerability remediation dashboard</h3>
 <p>Can a team close a ticket when the owner reports a fix but the evidence is missing? Review eight cases, filter overdue work and see how independent validation changes the numbers.</p>
 <div class="btn-group" style="justify-content:flex-start;margin-top:20px"><a class="btn btn-primary" href="remediation.html">Open interactive dashboard →</a><a class="btn btn-outline" href="remediation-lab.zip" download>Download Python lab</a></div></article>
-<div class="projects-grid">
+</section>
+<div class="divider"></div>
+<section id="case-studies">
+  <h2>Case <span>Studies</span></h2>
+  <div class="projects-grid">
   <article class="project-card">
     <span class="project-domain domain-cyber">DevSecOps</span>
-    <h3>Container image checks</h3><p>How can engineers catch vulnerable dependencies before a release?</p><a class="btn btn-outline" href="projects/container-checks.html" aria-label="View project: Container image checks">View project →</a>
+    <h3>Container image checks</h3><p>How can engineers catch vulnerable dependencies before a release?</p><a class="btn btn-outline" href="projects/container-checks.html" aria-label="Read case study: Container image checks">Read case study →</a>
   </article>
   <article class="project-card">
     <span class="project-domain domain-cyber">Cloud security</span>
-    <h3>AWS configuration validation</h3><p>How can teams find configuration drift across cloud infrastructure?</p><a class="btn btn-outline" href="projects/aws-validation.html" aria-label="View project: AWS configuration validation">View project →</a>
+    <h3>AWS configuration validation</h3><p>How can teams find configuration drift across cloud infrastructure?</p><a class="btn btn-outline" href="projects/aws-validation.html" aria-label="Read case study: AWS configuration validation">Read case study →</a>
   </article>
   <article class="project-card">
     <span class="project-domain domain-cyber">Kubernetes</span>
-    <h3>Workload isolation</h3><p>How can teams limit lateral movement between services?</p><a class="btn btn-outline" href="projects/workload-isolation.html" aria-label="View project: Workload isolation">View project →</a>
+    <h3>Workload isolation</h3><p>How can teams limit lateral movement between services?</p><a class="btn btn-outline" href="projects/workload-isolation.html" aria-label="Read case study: Workload isolation">Read case study →</a>
   </article>
-  <!-- Add another project article here -->
+  <!-- Add another case study here -->
 </div>
 </section>
 <div class="divider"></div>
