@@ -1,0 +1,87 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Vulnerability remediation review</title>
+<style>body{margin:auto;max-width:1120px;padding:5vw 4vw;background:#091422;color:#e2edf5;font:16px/1.55 system-ui}small,b{color:#62eac3}h1{font-size:clamp(30px,5vw,54px);margin:12px 0}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;margin:30px 0}article{background:#14263b;padding:16px;border-radius:10px}b{display:block;font-size:36px}div{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}td,th{padding:12px;border-bottom:1px solid #354458}th{color:#94cbea}i{color:#ffc47b;font-style:normal}button{background:#62eac3;color:#092739;border:none;border-radius:6px;padding:10px 16px;font-weight:bold;cursor:pointer}p{max-width:78ch}a{color:#62eac3}nav{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:32px}button{margin:4px}pre{overflow:auto;background:#14263b;padding:16px}summary{cursor:pointer;color:#62eac3}td{min-width:68px}</style><nav><a href="index.html#projects">← Portfolio</a><a href="remediation-lab.zip" download>Download Python lab</a></nav>
+<small>TRAINING LAB &nbsp; / &nbsp; FICTIONAL DATA</small><h1>Vulnerability remediation review</h1>2026-06-10 · 9 source records · Cases due today remain on time.<p>Nine records from three simulated sources describe eight cases. Payments appears twice. Billing has an expired exception. Both require follow-up, for different reasons.</p><section><article><b>8</b>Unique cases</article><article><b>2</b>Verified</article><article><b>2</b>Overdue</article><article><b>1</b>Active exceptions</article></section><button aria-pressed="false" onclick="let on=this.getAttribute('aria-pressed')==='false';this.setAttribute('aria-pressed',on);this.textContent=on?'Show all cases':'Show overdue only';for(let r of document.querySelectorAll('tbody tr'))r.hidden=on&&!r.querySelector('i')">Show overdue only</button><button id="simulate" aria-pressed="false">Simulate QA approval for VM-01</button>
+<p id="note" aria-live="polite">Payments reports a fix. The reviewer and evidence fields are empty, so the case remains overdue.</p>
+<div><table><thead><tr><th>Case</th><th>Service</th><th>Source</th><th>Owner</th><th>Due</th><th>Decision</th><th>Queue</th></tr></thead><tbody><tr><td>VM-03</td><td>Billing</td><td>Cloud</td><td>Cloud team</td><td>2026-06-06</td><td>Reopen expired exception</td><td><i>Overdue</i></td></tr><tr><td>VM-01</td><td>Payments</td><td>Cloud + Container</td><td>Platform</td><td>2026-06-08</td><td>Request validation</td><td><i>Overdue</i></td></tr><tr><td>VM-06</td><td>Ledger</td><td>Host</td><td>Operations</td><td>2026-06-04</td><td>Accepted temporarily</td><td>—</td></tr><tr><td>VM-08</td><td>Orders</td><td>Container</td><td>Apps</td><td>2026-06-07</td><td>Verified</td><td>—</td></tr><tr><td>VM-02</td><td>Reporting</td><td>Host</td><td>Operations</td><td>2026-06-09</td><td>Verified</td><td>—</td></tr><tr><td>VM-07</td><td>Archive</td><td>Cloud</td><td>Cloud team</td><td>2026-06-11</td><td>Follow up</td><td>Open</td></tr><tr><td>VM-04</td><td>Accounts</td><td>Host</td><td>Unassigned</td><td>2026-06-12</td><td>Assign owner</td><td>Open</td></tr><tr><td>VM-05</td><td>Portal</td><td>Container</td><td>Apps</td><td>2026-06-15</td><td>Review dispute</td><td>Open</td></tr></tbody></table></div><h2>What counts as closed?</h2><p>A reported fix needs an owner, an evidence reference and a reviewer. The lab checks that these fields exist. A person must still inspect the evidence. Approved exceptions stay separate from verified fixes and return to the queue after expiry.</p><h2>Owner handoff · Billing</h2><p>Cloud team, the exception for VM-03 expired on June 9. Please confirm the remediation owner and target date today. If the fix is blocked, document the remaining risk and submit a new request for review. Keep the case open until a reviewer confirms the fix or approves a new exception.</p>
+<h2>How the report works</h2><p>Python combines records with identical case IDs and rejects conflicting fields. The queue distinguishes disputed findings, missing owners and expired approvals. The six unit tests cover duplicate handling, conflicting data, exception dates, ownership and closure checks.</p>
+<p>This AI-assisted exercise uses fictional records. It has no connections to live scanners or ticketing systems. The interactive scenario changes only this browser view. The download includes the baseline data, Python code, tests and an exercise to reproduce the change.</p>
+<details><summary>Read the Python reporting code</summary><pre>&quot;&quot;&quot;Offline training exercise. All records are fictional.&quot;&quot;&quot;
+import csv
+from datetime import date
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+DAY = date(2026, 6, 10)
+
+def merge(rows):
+    cases = {}
+    for row in rows:
+        item = dict(row)
+        source = item.pop(&quot;source&quot;)
+        key = item[&quot;case&quot;]
+        existing, sources = cases.setdefault(key, (item, set()))
+        if existing != item:
+            raise ValueError(&quot;Conflicting records for &quot; + key)
+        sources.add(source)
+    return cases.values()
+
+def decision(item, day=DAY):
+    state = item[&quot;status&quot;]
+    documented = bool(item[&quot;reviewer&quot;].strip() and item[&quot;evidence&quot;].strip())
+    if not item[&quot;owner&quot;].strip():
+        return &quot;Assign owner&quot;
+    if state == &quot;Fixed&quot;:
+        return &quot;Verified&quot; if documented else &quot;Request validation&quot;
+    if state == &quot;Exception&quot;:
+        if not documented or not item[&quot;expires&quot;]:
+            return &quot;Request approval&quot;
+        return &quot;Accepted temporarily&quot; if date.fromisoformat(item[&quot;expires&quot;]) &gt;= day else &quot;Reopen expired exception&quot;
+    if state == &quot;Disputed&quot;:
+        return &quot;Review dispute&quot;
+    if state != &quot;Open&quot;:
+        raise ValueError(state)
+    return &quot;Follow up&quot;
+
+def run():
+    with (ROOT/&quot;cases.csv&quot;).open() as f:
+        data = list(csv.DictReader(f))
+    rows = []
+    for item, sources in merge(data):
+        action = decision(item)
+        active = action not in (&quot;Verified&quot;, &quot;Accepted temporarily&quot;)
+        late = active and date.fromisoformat(item[&quot;due&quot;]) &lt; DAY
+        rows.append([item[&quot;case&quot;], item[&quot;asset&quot;], &quot; + &quot;.join(sorted(sources)), item[&quot;owner&quot;] or &quot;Unassigned&quot;, item[&quot;due&quot;], action, &quot;Overdue&quot; if late else &quot;Open&quot; if active else &quot;—&quot;])
+    rows.sort(key=lambda r:(r[-1]!=&quot;Overdue&quot;, r[4]))
+    labels = [&quot;Case&quot;,&quot;Service&quot;,&quot;Source&quot;,&quot;Owner&quot;,&quot;Due&quot;,&quot;Decision&quot;,&quot;Queue&quot;]
+    with (ROOT/&quot;queue.csv&quot;).open(&quot;w&quot;, newline=&quot;&quot;) as f:
+        csv.writer(f).writerows([labels]+rows)
+    metrics = [(len(rows),&quot;Unique cases&quot;),(sum(r[5]==&quot;Verified&quot; for r in rows),&quot;Verified&quot;),(sum(r[-1]==&quot;Overdue&quot; for r in rows),&quot;Overdue&quot;),(sum(r[5]==&quot;Accepted temporarily&quot; for r in rows),&quot;Active exceptions&quot;)]
+    page = &quot;&quot;&quot;&lt;!doctype html&gt;&lt;html lang=en&gt;&lt;meta charset=utf-8&gt;&lt;meta name=viewport content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Remediation review&lt;/title&gt;
+&lt;style&gt;body{margin:auto;max-width:1120px;padding:5vw 4vw;background:#091422;color:#e2edf5;font:16px/1.55 system-ui}small,b{color:#62eac3}h1{font-size:clamp(30px,5vw,54px);margin:12px 0}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;margin:30px 0}article{background:#14263b;padding:16px;border-radius:10px}b{display:block;font-size:36px}div{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}td,th{padding:12px;border-bottom:1px solid #354458}th{color:#94cbea}i{color:#ffc47b;font-style:normal}button{background:#62eac3;color:#092739;border:none;border-radius:6px;padding:10px 16px;font-weight:bold;cursor:pointer}p{max-width:78ch}&lt;/style&gt;
+&lt;small&gt;TRAINING LAB &amp;nbsp; / &amp;nbsp; FICTIONAL DATA&lt;/small&gt;&lt;h1&gt;Remediation review&lt;/h1&gt;&quot;&quot;&quot;
+    page += f&quot;{DAY} · {len(data)} source records · Cases due today remain on time.&lt;section&gt;&quot;
+    page += &quot;&quot;.join(f&quot;&lt;article&gt;&lt;b&gt;{n}&lt;/b&gt;{label}&lt;/article&gt;&quot; for n,label in metrics)
+    page += &quot;&quot;&quot;&lt;/section&gt;&lt;button aria-pressed=&quot;false&quot; onclick=&quot;let on=this.getAttribute(&#x27;aria-pressed&#x27;)===&#x27;false&#x27;;this.setAttribute(&#x27;aria-pressed&#x27;,on);this.textContent=on?&#x27;Show all cases&#x27;:&#x27;Show overdue only&#x27;;for(let r of document.querySelectorAll(&#x27;tbody tr&#x27;))r.hidden=on&amp;&amp;!r.querySelector(&#x27;i&#x27;)&quot;&gt;Show overdue only&lt;/button&gt;&lt;div&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&quot;&quot;&quot;
+    page += &quot;&quot;.join(f&quot;&lt;th&gt;{l}&lt;/th&gt;&quot; for l in labels)+&quot;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&quot;
+    for row in rows:
+        page += &quot;&lt;tr&gt;&quot;+&quot;&quot;.join(&quot;&lt;td&gt;&quot;+(&quot;&lt;i&gt;Overdue&lt;/i&gt;&quot; if x==&quot;Overdue&quot; else escape(x))+&quot;&lt;/td&gt;&quot; for x in row)+&quot;&lt;/tr&gt;&quot;
+    page += &quot;&quot;&quot;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;h2&gt;What counts as closed?&lt;/h2&gt;&lt;p&gt;A reported fix needs an owner, an evidence reference and a reviewer. The lab checks that these fields exist. A person must still inspect the evidence. Approved exceptions stay separate from verified fixes and return to the queue after expiry.&lt;/p&gt;&lt;/html&gt;&quot;&quot;&quot;
+    (ROOT/&quot;dashboard.html&quot;).write_text(page)
+
+if __name__ == &quot;__main__&quot;:
+    run()
+</pre></details>
+<script>
+const approval=document.querySelector('#simulate'),metrics=document.querySelectorAll('article b'),row=Array.from(document.querySelectorAll('tbody tr')).find(r=>r.cells[0].textContent==='VM-01');
+approval.onclick=()=>{
+ const yes=approval.getAttribute('aria-pressed')==='false';
+ approval.setAttribute('aria-pressed',String(yes));
+ approval.textContent=yes?'Reset QA scenario':'Simulate QA approval for VM-01';
+ row.cells[5].textContent=yes?'Verified':'Request validation';
+ row.cells[6].innerHTML=yes?'—':'<i>Overdue</i>';
+ row.hidden=yes && document.querySelector('button').getAttribute('aria-pressed')==='true';
+ metrics[1].textContent=yes?'3':'2';metrics[2].textContent=yes?'1':'2';
+ document.querySelector('#note').textContent=yes?'QA confirmed the corrected Payments release against the original criteria (LAB-101). Verified cases rise from two to three. Billing remains overdue.':'Payments reports a fix. The reviewer and evidence fields are empty, so the case remains overdue.';
+};
+</script></html>
