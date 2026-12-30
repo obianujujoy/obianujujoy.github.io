@@ -1,0 +1,4 @@
+Source,Destination,Expected,Sample result
+api,database,Allow,Allowed
+web,database,Deny,Denied
+web,api,Allow,Allowed

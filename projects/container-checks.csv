@@ -1,0 +1,3 @@
+Image,Finding,Decision,Verification
+demo-v1,Outdated dependency,Hold,Update dependency and rebuild
+demo-v2,No matching finding,Review for release,Confirm new image digest and scan result

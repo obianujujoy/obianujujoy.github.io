@@ -1,0 +1,3 @@
+Resource,Expected,Observed,Result
+demo-archive,Encryption enabled,Encryption disabled,Review
+demo-archive,Encryption enabled,Encryption enabled,Verified after correction
