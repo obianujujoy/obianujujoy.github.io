@@ -137,7 +137,7 @@ details {margin-top:16px} details p {margin-top:12px}
 .hero > * {position:relative}
 .stat-box {overflow-wrap:anywhere}
 @media(max-width:700px){.projects-grid,.skills-grid{grid-template-columns:minmax(0,1fr)}}
-</style>
+.project-card{display:flex;flex-direction:column}.project-card a{margin-top:auto;align-self:flex-start}.project-card p{padding-bottom:16px}</style>
 </head>
 <body>
 
@@ -159,7 +159,7 @@ details {margin-top:16px} details p {margin-top:12px}
   <h1>Obianuju <span>Obiano</span></h1>
   <p class="subtitle">Vulnerability Management · Cloud Security · DevSecOps</p>
   <p>I’m a vulnerability management analyst and engineer. I use threat intelligence to prioritize vulnerabilities, automate security checks, and work with engineers to verify fixes across cloud infrastructure and containers.</p>
-  <div class="btn-group"><a class="btn btn-primary" href="#projects">View projects</a><a class="btn btn-outline" href="#contact">Contact me</a></div>
+  <div class="btn-group"><a class="btn btn-primary" href="#projects">View projects</a><a class="btn btn-outline" href="#contact">Contact me</a><a class="btn btn-outline" href="Obianuju-Obiano-Resume.pdf" download>Download résumé (PDF)</a></div>
 
 </section>
 <div class="divider"></div>
@@ -205,18 +205,15 @@ details {margin-top:16px} details p {margin-top:12px}
 <div class="projects-grid">
   <article class="project-card">
     <span class="project-domain domain-cyber">DevSecOps</span>
-    <h3>Container image checks</h3><p>How can engineers catch vulnerable dependencies before a release?</p>
-    <details><summary>Read project summary</summary><p>At Washington Tech Solutions, I integrated Aqua Security image scanning into Jenkins pipelines. The scans surfaced vulnerabilities in images and dependencies before deployment. I also wrote remediation playbooks so teams could check their fixes.</p></details>
+    <h3>Container image checks</h3><p>How can engineers catch vulnerable dependencies before a release?</p><a class="btn btn-outline" href="projects/container-checks.html" aria-label="View project: Container image checks">View project →</a>
   </article>
   <article class="project-card">
     <span class="project-domain domain-cyber">Cloud security</span>
-    <h3>AWS configuration validation</h3><p>How can teams find configuration drift across cloud infrastructure?</p>
-    <details><summary>Read project summary</summary><p>At Amazon, I wrote Python tools to validate infrastructure settings, reducing cloud misconfigurations by 70%. I also automated monitoring and remediation with AWS Config, Lambda and S3.</p></details>
+    <h3>AWS configuration validation</h3><p>How can teams find configuration drift across cloud infrastructure?</p><a class="btn btn-outline" href="projects/aws-validation.html" aria-label="View project: AWS configuration validation">View project →</a>
   </article>
   <article class="project-card">
     <span class="project-domain domain-cyber">Kubernetes</span>
-    <h3>Workload isolation</h3><p>How can teams limit lateral movement between services?</p>
-    <details><summary>Read project summary</summary><p>At Washington Tech Solutions, I used Kubernetes Network Policies to restrict traffic and Istio mutual TLS to authenticate service connections. I also applied role-based access controls and Pod Security Standards to limit privileges.</p></details>
+    <h3>Workload isolation</h3><p>How can teams limit lateral movement between services?</p><a class="btn btn-outline" href="projects/workload-isolation.html" aria-label="View project: Workload isolation">View project →</a>
   </article>
   <!-- Add another project article here -->
 </div>
@@ -245,7 +242,7 @@ details {margin-top:16px} details p {margin-top:12px}
 <div class="divider"></div>
 <section id="contact">
   <h2>Get in <span>touch</span></h2>
-<div class="btn-group"><a class="btn btn-primary" href="mailto:obianoobianuju356@gmail.com">Email me</a><a class="btn btn-outline" href="https://github.com/obianujujoy">GitHub profile</a></div>
+<div class="btn-group"><a class="btn btn-primary" href="mailto:obianoobianuju356@gmail.com">Email me</a><a class="btn btn-outline" href="https://github.com/obianujujoy">GitHub profile</a><a class="btn btn-outline" href="Obianuju-Obiano-Resume.pdf" download>Download résumé (PDF)</a></div>
 </section>
 <footer>© 2026 Obianuju Obiano</footer>
 </body></html>
